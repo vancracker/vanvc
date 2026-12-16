@@ -1,1 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAN CRACKER · Maintenance</title>
+  <!-- Font Awesome for icons (optional, but adds a nice touch) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #0b0e14 0%, #1a1f2b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #eef2ff;
+      line-height: 1.5;
+    }
+
+    .maintenance-card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(20, 25, 35, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 100, 0.15);
+      border-radius: 3rem;
+      padding: 3rem 2.2rem;
+      box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 200, 50, 0.1) inset;
+      text-align: center;
+      transition: all 0.2s ease;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .icon-header {
+      font-size: 4rem;
+      color: #fbbf24;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.4));
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fde68a, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .divider {
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #fbbf24, #f59e0b, transparent);
+      border-radius: 4px;
+      margin: 1.2rem auto 1.8rem auto;
+      opacity: 0.7;
+    }
+
+    .reason-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #fbbf24;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.8rem 0;
+      text-align: left;
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    .reason-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fcd34d;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.8rem;
+    }
+
+    .reason-title i {
+      font-size: 1.2rem;
+    }
+
+    .reason-text {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.2rem 0;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .reason-text strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .wait-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      font-weight: 500;
+      background: rgba(251, 191, 36, 0.1);
+      border-radius: 60px;
+      padding: 0.9rem 1.8rem;
+      margin: 2rem 0 1.5rem 0;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fef3c7;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+    }
+
+    .wait-message i {
+      font-size: 1.5rem;
+      color: #fbbf24;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0.7; transform: scale(1); }
+    }
+
+    .channel-info {
+      margin: 2rem 0 1rem 0;
+    }
+
+    .channel-label {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      margin-bottom: 0.8rem;
+      font-weight: 400;
+    }
+
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(145deg, #25D366, #128C7E);
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 12px 25px -8px rgba(37, 211, 102, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      transition: all 0.25s ease;
+      word-break: break-word;
+      border: none;
+      cursor: pointer;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0.5rem auto 0 auto;
+    }
+
+    .whatsapp-button i {
+      font-size: 1.8rem;
+    }
+
+    .whatsapp-button:hover {
+      background: linear-gradient(145deg, #2ee06f, #1da85b);
+      transform: scale(1.02);
+      box-shadow: 0 18px 30px -8px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-button:active {
+      transform: scale(0.98);
+    }
+
+    .link-display {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 1rem;
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      max-width: 100%;
+    }
+
+    .footer-note {
+      margin-top: 2.2rem;
+      font-size: 0.9rem;
+      color: #64748b;
+      border-top: 1px dashed rgba(255, 215, 100, 0.2);
+      padding-top: 1.5rem;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 520px) {
+      .maintenance-card {
+        padding: 2rem 1.2rem;
+        border-radius: 2rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        letter-spacing: 1px;
+      }
+
+      .icon-header {
+        font-size: 3rem;
+      }
+
+      .reason-box {
+        padding: 1.2rem 1rem;
+      }
+
+      .reason-text {
+        font-size: 1rem;
+      }
+
+      .wait-message {
+        font-size: 1rem;
+        padding: 0.7rem 1rem;
+      }
+
+      .whatsapp-button {
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+        gap: 8px;
+      }
+
+      .whatsapp-button i {
+        font-size: 1.4rem;
+      }
+
+      .link-display {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="maintenance-card">
+    <!-- Icon -->
+    <div class="icon-header">
+      <i class="fas fa-cog fa-spin"></i>
+    </div>
+
+    <!-- Main Title -->
+    <h1>VAN CRACKER<br>MAINTENANCE</h1>
+    <div class="divider"></div>
+
+    <!-- Reason for maintenance (feature repair) -->
+    <div class="reason-box">
+      <div class="reason-title">
+        <i class="fas fa-wrench"></i> <span>ALASAN PERBAIKAN FITUR</span>
+      </div>
+      <div class="reason-text">
+        <strong>Perbaikan fitur:</strong> peningkatan stabilitas sistem, optimasi performa, dan perbaikan bug yang dilaporkan. <br>
+        <span style="font-size: 0.95rem; color: #cbd5e1;">(System stability, performance optimization, and bug fixes)</span>
+      </div>
+    </div>
+
+    <!-- Mohon tunggu -->
+    <div class="wait-message">
+      <i class="fas fa-hourglass-half fa-spin"></i>
+      <span>MOHON TUNGGU</span>
+    </div>
+
+    <!-- Join channel info and WhatsApp link -->
+    <div class="channel-info">
+      <div class="channel-label">
+        <i class="fas fa-bullhorn" style="margin-right: 8px;"></i> JOIN SALURAN UNTUK LIHAT INFO SELANJUTNYA
+      </div>
+      
+      <!-- WhatsApp Channel Button -->
+      <a href="https://whatsapp.com/channel/0029Vb92FML2975Ec972qq2D" target="_blank" rel="noopener noreferrer" class="whatsapp-button">
+        <i class="fab fa-whatsapp"></i> <span>JOIN SALURAN</span>
+      </a>
+      
+      <!-- Display link as text (also clickable) -->
+      <div class="link-display">
+        <i class="fas fa-link" style="font-size: 0.8rem; margin-right: 6px;"></i>
+        <a href="https://whatsapp.com/channel/0029Vb92FML2975Ec972qq2D" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; text-decoration: none; border-bottom: 1px dotted #fbbf24;">
+          https://whatsapp.com/channel/0029Vb92FML2975Ec972qq2D
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer note (optional) -->
+    <div class="footer-note">
+      <i class="fas fa-shield-alt" style="margin-right: 6px; opacity: 0.7;"></i> Kami akan segera kembali. Terima kasih atas kesabaran Anda.
+    </div>
+  </div>
+</body>
+  </html>
